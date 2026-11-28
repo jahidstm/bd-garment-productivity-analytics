@@ -1,0 +1,27 @@
+# raw data is downloaded by script, not committed
+data/raw/*
+!data/raw/.gitkeep
+
+# python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# secrets
+.env
+*.env
+kaggle.json
+pgpass.conf
+
+# office and power bi lock/temp files
+~$*
+*.pbix.bak
+*.tmp
+
+# local planning file
+TASKS.md
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
