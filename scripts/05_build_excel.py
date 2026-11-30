@@ -16,7 +16,7 @@ df = pd.read_csv(ROOT / "data" / "processed" / "garment_clean.csv", parse_dates=
 BOLD = Font(bold=True)
 TITLE = Font(bold=True, size=14)
 HEAD = PatternFill("solid", fgColor="D9E1F2")
-BAD = PatternFill("solid", fgColor="F8CBAD")
+BAD = PatternFill(fill_type="solid", bgColor="F8CBAD")  # conditional formats use bgColor
 INPUT = PatternFill("solid", fgColor="FFF2CC")
 PCT, NUM3, NUM1, DATE = "0.0%", "0.000;-0.000;0.000", "#,##0.0", "yyyy-mm-dd"
 
@@ -99,7 +99,7 @@ score["E3"].number_format, score["E3"].fill = DATE, INPUT
 names = ["Team", "Department", "Days", "Days missed", "% days met", "Dept % met", "Mean gap",
          "Shortfall per day", "Rank in dept", "% met first half", "% met second half", "Change (points)",
          "Idle time", "OT minutes per worker (avg day)", "Status"]
-header(score, 5, names, [10, 12, 7, 9, 10, 10, 10, 11, 8, 11, 11, 10, 9, 14, 20])
+header(score, 5, names, [10, 12, 7, 9, 12, 10, 10, 11, 8, 11, 11, 10, 9, 14, 20])
 teams = sorted(df.team_key.unique())
 top, bottom = 6, 5 + len(teams)
 for r, team in enumerate(teams, top):
