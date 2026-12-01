@@ -1,0 +1,66 @@
+table dim_date
+	lineageTag: daff13b3-d968-4211-a245-e3bbb27df62a
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: eeebf147-2937-4f08-9786-1d8e0cb3753c
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_name
+		dataType: string
+		lineageTag: 89874104-0479-4937-91b5-71f69b4691ef
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d1b84fa0-f615-47d4-9736-f9f6212fb753
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3a420892-e611-4efe-a491-b0808aa7594b
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column period_half
+		dataType: string
+		lineageTag: 14a1ec8a-ac3f-4728-8309-4e2d4f1466e4
+		summarizeBy: none
+		sourceColumn: period_half
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Documents\Projects\data_analytics\bd-garment-productivity-analytics\powerbi\data\dim_date.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"day_name", type text}, {"week_start", type date}, {"month", type date}, {"period_half", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

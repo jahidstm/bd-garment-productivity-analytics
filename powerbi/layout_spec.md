@@ -1,6 +1,9 @@
 # Power BI report: layout spec
 
-File to build: `powerbi/P1_Garment.pbix`
+Open `powerbi/P1_Garment.pbip` (Power BI Project format, so the report is stored as text files).
+
+The data source paths in Power Query are absolute. On another computer, change the three paths in
+Transform data -> Advanced editor to your `powerbi/data` folder, then Refresh.
 
 ## Model
 
@@ -48,59 +51,37 @@ Finishing = orange `#EB6834`, sewing = blue `#2A78D6`. Highlight below-target ce
 Every page: title at the top, slicers in one row under it, 16:9.
 Do not use pie charts or two y-axes.
 
+Theme: `powerbi/theme_p1.json` (View -> Themes -> Browse for themes). Canvas 1280 x 720.
+Every page has a navy side bar (`#1F2A44`, 200 px wide) with the report title, a vertical page
+navigator and a "Clear all slicers" button. Page 1 uses the `Headline` measure in a card as a
+title that changes with the slicers. Target lines are grey and dashed; red is used only for
+below-target values.
+
 ## Page 1: Factory Overview
 
 Question: how far are we from target, and is it getting better?
-
-| Position | Visual | Fields |
-|---|---|---|
-| Top | Slicers | dim_team[department], dim_date[week_start] |
-| Row 1 | 4 cards | % Days Target Met, Productivity Gap, Days Missed, % Met Days Near Target |
-| Middle left (wide) | Line chart | X: dim_date[date]; Y: Rolling 7D Productivity, Avg Target |
-| Middle right | Clustered bar | Y: dim_team[department]; X: % Days Target Met |
-| Bottom | Table | department, Team Days, Days Missed, % Days Target Met, Productivity Gap, Shortfall per Day |
-
-Text box: "Many sewing days are only just above target; read % met together with the gap."
+Headline card (`Headline` measure), department and week slicers, 4 KPI cards, line chart
+(7-day actual vs target), bar chart by department, department table with data bars, note.
 
 ## Page 2: Team Scorecard
 
 Question: which teams need attention?
-
-| Position | Visual | Fields |
-|---|---|---|
-| Top | Slicer | dim_team[department] |
-| Main | Table | team_key, department, Team Rank, Team Days, Days Missed, % Days Target Met, Productivity Gap, Shortfall per Day, % Met First Half, % Met Second Half, Change in % Met (points) |
-| Right | Bar chart | Y: team_key; X: % Days Target Met; sorted ascending |
-
-Conditional formatting on the table: Productivity Gap below 0 -> red background;
-Change in % Met (points) at -20 or lower -> red background.
+Department slicer, 24-team table sorted weakest first (red: gap below 0, change of -20 points or
+lower), bar chart of % met by team.
 
 ## Page 3: Idle and Overtime
 
 Question: do idle time or overtime explain the misses?
+Idle time by team (only teams above 0) with a running-share table, % met by overtime band and
+department, average overtime per worker, note.
 
-| Position | Visual | Fields |
-|---|---|---|
-| Left top | Column chart | X: team_key; Y: Idle Time; Tooltips: Cumulative Idle %, Idle Days; filter: Idle Time > 0; sorted descending |
-| Left bottom | Table | team_key, Idle Time, Cumulative Idle %, Idle Days |
-| Right | Clustered column | X: ot_band; Y: % Days Target Met; Legend: department |
-| Right bottom | Card or table | OT per Worker by department |
+## Page 4: Incentive vs Output (page filter: sewing)
 
-Text box: "Idle time appears on 18 of 1197 rows, all sewing, possibly in mixed units. Treat as incidents."
-
-## Page 4: Incentive vs Output (sewing only)
-
-Page filter: dim_team[department] = sewing
-
-| Position | Visual | Fields |
-|---|---|---|
-| Left (wide) | Scatter | X: fact_production[incentive] (don't summarize); Y: fact_production[actual_productivity] (don't summarize); Details: row_id; Legend: incentive_group |
-| Right top | Clustered column | X: incentive_group; Y: % Days Target Met |
-| Right bottom | Column chart | X: fact_production[no_of_style_change]; Y: % Days Target Met; Tooltips: Team Days |
-
-Text box: "Incentive is probably paid for output already achieved. This does not show that raising incentive raises output."
+Question: how do incentive and style changes relate to output?
+Scatter of incentive against actual productivity (one dot per `row_id`), % met by incentive group
+and by number of style changes, note that these are not causal results.
 
 ## Screenshots
 
-Save as `images/pbi_1_overview.png`, `images/pbi_2_scorecard.png`, `images/pbi_3_idle_overtime.png`,
+`images/pbi_1_overview.png`, `images/pbi_2_scorecard.png`, `images/pbi_3_idle_overtime.png`,
 `images/pbi_4_incentive.png`.

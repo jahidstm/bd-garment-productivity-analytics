@@ -1,0 +1,40 @@
+table dim_team
+	lineageTag: b9dfb3c4-459e-4e1c-ab45-3f402a399026
+
+	column team_key
+		dataType: string
+		lineageTag: b4aaed63-ca14-49f2-8363-e0d506155179
+		summarizeBy: none
+		sourceColumn: team_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: 4987e303-045b-4a45-ad00-7c02a1f72a82
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column team
+		dataType: int64
+		formatString: 0
+		lineageTag: 3868ffbc-e49d-42bc-8e0e-2e41248232c9
+		summarizeBy: none
+		sourceColumn: team
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_team = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Documents\Projects\data_analytics\bd-garment-productivity-analytics\powerbi\data\dim_team.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"team_key", type text}, {"department", type text}, {"team", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,103 @@
+// Measures for P1_Garment.pbix.
+// Use: Power BI Desktop -> DAX query view -> paste the whole file -> Run
+//      -> click "Update model: Add new measure(s)" above DEFINE.
+DEFINE
+    // number of rows: one team working one day
+    MEASURE fact_production[Team Days] = COUNTROWS(fact_production)
+
+    // team days where actual reached the target
+    MEASURE fact_production[Days Met] = SUM(fact_production[target_met])
+
+    // team days that fell short
+    MEASURE fact_production[Days Missed] = [Team Days] - [Days Met]
+
+    // share of team days that met target
+    MEASURE fact_production[% Days Target Met] = DIVIDE([Days Met], [Team Days])
+
+    // plain average of the target
+    MEASURE fact_production[Avg Target] = AVERAGE(fact_production[targeted_productivity])
+
+    // plain average of what was achieved
+    MEASURE fact_production[Avg Actual] = AVERAGE(fact_production[actual_productivity])
+
+    // average of actual minus target; negative means below target
+    MEASURE fact_production[Productivity Gap] = AVERAGE(fact_production[productivity_gap])
+
+    // only the points lost on missed days, spread over all days
+    MEASURE fact_production[Shortfall per Day] =
+        DIVIDE(
+            CALCULATE(SUM(fact_production[productivity_gap]), fact_production[productivity_gap] < 0),
+            [Team Days])
+
+    // of the days that met target, how many were within 0.005 of it
+    MEASURE fact_production[% Met Days Near Target] =
+        DIVIDE(
+            CALCULATE([Team Days], fact_production[target_met] = 1, fact_production[productivity_gap] < 0.005),
+            [Days Met])
+
+    // last 7 calendar days up to the date on the axis
+    MEASURE fact_production[Rolling 7D Productivity] =
+        CALCULATE([Avg Actual], DATESINPERIOD(dim_date[date], MAX(dim_date[date]), -7, DAY))
+
+    // idle time as recorded (units may be mixed)
+    MEASURE fact_production[Idle Time] = SUM(fact_production[idle_time])
+
+    // team days with any idle time
+    MEASURE fact_production[Idle Days] = CALCULATE([Team Days], fact_production[idle_time] > 0)
+
+    // idle time divided by workers, averaged over team days
+    MEASURE fact_production[Idle Min per Worker] =
+        AVERAGEX(fact_production, DIVIDE(fact_production[idle_time], fact_production[no_of_workers]))
+
+    // overtime minutes per worker, averaged over team days
+    MEASURE fact_production[OT per Worker] =
+        AVERAGEX(fact_production, DIVIDE(fact_production[over_time], fact_production[no_of_workers]))
+
+    // running share of idle time, largest team first (Pareto)
+    MEASURE fact_production[Cumulative Idle %] =
+        VAR current_value = [Idle Time]
+        VAR total = CALCULATE([Idle Time], ALLSELECTED(dim_team))
+        VAR running =
+            SUMX(FILTER(ALLSELECTED(dim_team[team_key]), [Idle Time] >= current_value), [Idle Time])
+        RETURN IF(current_value > 0, DIVIDE(running, total))
+
+    // average incentive of the rows shown
+    MEASURE fact_production[Avg Incentive] = AVERAGE(fact_production[incentive])
+
+    // helper: share met, with the mean gap only as a tie-break
+    MEASURE fact_production[Rank Score] = [% Days Target Met] + [Productivity Gap] / 100000
+
+    // 1 = weakest team inside its own department (same order as sql/03_team_rank.sql)
+    MEASURE fact_production[Team Rank] =
+        VAR dept = SELECTEDVALUE(dim_team[department])
+        VAR peers = FILTER(ALL(dim_team), dim_team[department] = dept)
+        RETURN
+            IF(HASONEVALUE(dim_team[team_key]), RANKX(peers, [Rank Score], , ASC))
+
+    // share met up to the split date
+    MEASURE fact_production[% Met First Half] =
+        CALCULATE([% Days Target Met], dim_date[period_half] = "First half")
+
+    // share met after the split date
+    MEASURE fact_production[% Met Second Half] =
+        CALCULATE([% Days Target Met], dim_date[period_half] = "Second half")
+
+    // change between the halves, in percentage points
+    MEASURE fact_production[Change in % Met (points)] =
+        ([% Met Second Half] - [% Met First Half]) * 100
+
+// quick check: compare these two rows with powerbi/layout_spec.md
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_team[department],
+    "Team Days", [Team Days],
+    "Days Missed", [Days Missed],
+    "% Met", [% Days Target Met],
+    "Gap", [Productivity Gap],
+    "Shortfall per Day", [Shortfall per Day],
+    "Near Target", [% Met Days Near Target],
+    "OT per Worker", [OT per Worker],
+    "Idle Time", [Idle Time],
+    "Idle Days", [Idle Days]
+)
+ORDER BY dim_team[department]

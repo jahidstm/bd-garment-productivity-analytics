@@ -1,0 +1,459 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fact_production.rolling_7d_productivity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Rolling 7D Productivity"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Actual (7-day avg)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.avg_target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Avg Target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.team_rank": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Team Rank"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.team_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Team Days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.days_missed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Days Missed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Missed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.days_target_met": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "% Days Target Met"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% met": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.productivity_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Productivity Gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Avg gap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.shortfall_per_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Shortfall per Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Shortfall/day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.met_first_half": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "% Met First Half"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% met 1st half": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.met_second_half": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "% Met Second Half"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% met 2nd half": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.change_in__met_points": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Change in % Met (points)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change (pts)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_team.team_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_team",
+			          "ConceptualProperty": "team_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Team": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_team.department": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_team",
+			          "ConceptualProperty": "department"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dept": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Department": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.idle_time": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Idle Time"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Idle time": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.cumulative_idle_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Cumulative Idle %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Running share": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.idle_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "Idle Days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Idle days": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.ot_band": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "ot_band"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Overtime minutes per worker": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.ot_per_worker": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "OT per Worker"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Overtime minutes per worker": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.incentive_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "incentive_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Incentive": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_production.incentive": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "incentive"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_production.actual_productivity": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "actual_productivity"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_production.no_of_style_change": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_production",
+			          "ConceptualProperty": "no_of_style_change"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Style changes that day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

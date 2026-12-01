@@ -25,3 +25,10 @@ TASKS.md
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Power BI project: local cache and settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# old binary copy of the report; the .pbip project replaces it
+powerbi/*.pbix

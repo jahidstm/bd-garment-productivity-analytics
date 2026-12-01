@@ -86,6 +86,11 @@ DEFINE
     MEASURE fact_production[Change in % Met (points)] =
         ([% Met Second Half] - [% Met First Half]) * 100
 
+    // page 1 headline; follows the slicers, so the story changes per department
+    MEASURE fact_production[Headline] =
+        FORMAT([% Days Target Met], "0.0%") & " of team days met target. "
+            & FORMAT([% Met Days Near Target], "0%") & " of those met days beat it by less than 0.005."
+
 // quick check: compare these two rows with powerbi/layout_spec.md
 EVALUATE
 SUMMARIZECOLUMNS(

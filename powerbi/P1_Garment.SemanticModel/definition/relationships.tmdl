@@ -1,0 +1,8 @@
+relationship AutoDetected_150e44e4-4b2c-420a-bd3a-f8f0264e980c
+	fromColumn: fact_production.team_key
+	toColumn: dim_team.team_key
+
+relationship 52853af7-f40d-4291-0725-33b03ee6470a
+	fromColumn: fact_production.date
+	toColumn: dim_date.date
+

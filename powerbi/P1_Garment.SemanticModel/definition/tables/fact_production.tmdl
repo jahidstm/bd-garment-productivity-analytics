@@ -1,0 +1,334 @@
+table fact_production
+	lineageTag: 88f8990a-7de1-449b-a3e0-93d89ccbc418
+
+	measure 'Team Days' = COUNTROWS(fact_production)
+		formatString: 0
+		lineageTag: 355b520a-6d21-4185-8f25-2d20072f24c7
+
+	measure 'Days Met' = SUM(fact_production[target_met])
+		formatString: 0
+		lineageTag: bae83649-3b8f-4776-865a-c13b937e3575
+
+	measure 'Days Missed' = [Team Days] - [Days Met]
+		formatString: 0
+		lineageTag: f81b9dd6-5b8c-4a0b-9dac-a55da3c970ae
+
+	measure '% Days Target Met' = DIVIDE([Days Met], [Team Days])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 644fe048-a373-4301-bb4c-199514ec72a9
+
+	measure 'Avg Target' = AVERAGE(fact_production[targeted_productivity])
+		formatString: 0.000
+		lineageTag: 7477fb96-abd8-46cf-bda8-b792e0a454a7
+
+	measure 'Avg Actual' = AVERAGE(fact_production[actual_productivity])
+		formatString: 0.000
+		lineageTag: c442a396-027f-47d4-bf2c-18555d595452
+
+	measure 'Productivity Gap' = AVERAGE(fact_production[productivity_gap])
+		formatString: 0.000
+		lineageTag: ff43b089-493d-44bd-9e1f-7fe79876a12e
+
+	measure 'Shortfall per Day' = ```
+			
+			        DIVIDE(
+			            CALCULATE(SUM(fact_production[productivity_gap]), fact_production[productivity_gap] < 0),
+			            [Team Days])
+			```
+		formatString: 0.000
+		lineageTag: 3e969611-e40b-4daf-a556-d8fd61eccb3d
+
+	measure '% Met Days Near Target' = ```
+			
+			        DIVIDE(
+			            CALCULATE([Team Days], fact_production[target_met] = 1, fact_production[productivity_gap] < 0.005),
+			            [Days Met])
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 524e9832-d077-442b-8091-050b427d6fb4
+
+	measure 'Rolling 7D Productivity' = ```
+			
+			        CALCULATE([Avg Actual], DATESINPERIOD(dim_date[date], MAX(dim_date[date]), -7, DAY))
+			```
+		formatString: 0.000
+		lineageTag: 38e1a111-1b07-44c5-a289-4bcfccffecf6
+
+	measure 'Idle Time' = SUM(fact_production[idle_time])
+		formatString: 0.0
+		lineageTag: 306cd13d-fffe-4587-beda-762dbfdd04f0
+
+	measure 'Idle Days' = CALCULATE([Team Days], fact_production[idle_time] > 0)
+		formatString: 0
+		lineageTag: 355bd733-6538-4bdd-8721-3abfff134b6d
+
+	measure 'Idle Min per Worker' = ```
+			
+			        AVERAGEX(fact_production, DIVIDE(fact_production[idle_time], fact_production[no_of_workers]))
+			```
+		lineageTag: 8437ede1-14db-4ada-ab8e-4911ff353813
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'OT per Worker' = ```
+			
+			        AVERAGEX(fact_production, DIVIDE(fact_production[over_time], fact_production[no_of_workers]))
+			```
+		formatString: 0.0
+		lineageTag: bdedce6c-8d72-4746-8a9c-162cb92efe2b
+
+	measure 'Cumulative Idle %' = ```
+			
+			        VAR current_value = [Idle Time]
+			        VAR total = CALCULATE([Idle Time], ALLSELECTED(dim_team))
+			        VAR running =
+			            SUMX(FILTER(ALLSELECTED(dim_team[team_key]), [Idle Time] >= current_value), [Idle Time])
+			        RETURN IF(current_value > 0, DIVIDE(running, total))
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: be9c7c1c-a8d2-426f-9b1c-dae5b74b3d66
+
+	measure 'Avg Incentive' = AVERAGE(fact_production[incentive])
+		formatString: 0.0
+		lineageTag: 1fbe006b-49a2-47ec-aef7-27200e086f6f
+
+	measure 'Rank Score' = [% Days Target Met] + [Productivity Gap] / 100000
+		isHidden
+		lineageTag: 024896b7-279d-428b-8189-863612cc51c3
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Team Rank' = ```
+			
+			        VAR dept = SELECTEDVALUE(dim_team[department])
+			        VAR peers = FILTER(ALL(dim_team), dim_team[department] = dept)
+			        RETURN
+			            IF(HASONEVALUE(dim_team[team_key]), RANKX(peers, [Rank Score], , ASC))
+			```
+		formatString: 0
+		lineageTag: 3d4c494b-72b1-4787-bb4d-2949cfd61dbd
+
+	measure '% Met First Half' = ```
+			
+			        CALCULATE([% Days Target Met], dim_date[period_half] = "First half")
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: cff6b60f-5243-4d26-b4a9-bdb17b3d243c
+
+	measure '% Met Second Half' = ```
+			
+			        CALCULATE([% Days Target Met], dim_date[period_half] = "Second half")
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7d70d235-52a4-4a36-abe3-f1d491639b0b
+
+	measure 'Change in % Met (points)' = ```
+			
+			        ([% Met Second Half] - [% Met First Half]) * 100
+			```
+		formatString: 0.0
+		lineageTag: e160c830-470c-4d86-be0a-e2096a72dc89
+
+	measure Headline = FORMAT([% Days Target Met], "0.0%") & " of team days met target. " & FORMAT([% Met Days Near Target], "0%") & " of those met days beat it by less than 0.005."
+		lineageTag: 9e4da8b4-b21c-40c9-8590-2fe1833331a2
+
+	column row_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ba478ff-63a6-4334-bf1a-418353b31ec3
+		summarizeBy: sum
+		sourceColumn: row_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4f39e1d3-3580-4656-8510-ba1e119ec4fd
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column team_key
+		dataType: string
+		lineageTag: 6042d4db-6c60-4500-bfc9-44460aebc23c
+		summarizeBy: none
+		sourceColumn: team_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column targeted_productivity
+		dataType: double
+		lineageTag: f00e1ae6-dc36-4e81-a5ac-18d9e0ef0ead
+		summarizeBy: sum
+		sourceColumn: targeted_productivity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_productivity
+		dataType: double
+		lineageTag: 880b7c7b-7327-47ab-b75e-4385bbd36a41
+		summarizeBy: sum
+		sourceColumn: actual_productivity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column productivity_gap
+		dataType: double
+		lineageTag: 37225f18-555e-4ee2-8b47-af1f594902b9
+		summarizeBy: sum
+		sourceColumn: productivity_gap
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_met
+		dataType: int64
+		formatString: 0
+		lineageTag: f1a41031-848f-4a82-a5c3-0d6320083467
+		summarizeBy: sum
+		sourceColumn: target_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column smv
+		dataType: double
+		lineageTag: 8a62ef38-5ee0-4143-8617-5b5e279a01ab
+		summarizeBy: sum
+		sourceColumn: smv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wip
+		dataType: int64
+		formatString: 0
+		lineageTag: 8246fef5-60c3-4a85-91ca-070872c36661
+		summarizeBy: sum
+		sourceColumn: wip
+
+		annotation SummarizationSetBy = Automatic
+
+	column over_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 44a1d34e-6334-40c1-b0e8-845fcd5dc0af
+		summarizeBy: sum
+		sourceColumn: over_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column incentive
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dcae587-a1a4-4aae-b7dc-7e3f40ea7368
+		summarizeBy: sum
+		sourceColumn: incentive
+
+		annotation SummarizationSetBy = Automatic
+
+	column idle_time
+		dataType: double
+		formatString: 0
+		lineageTag: cd699e68-cbda-4fd6-aab2-2d27faf28fc5
+		summarizeBy: sum
+		sourceColumn: idle_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column idle_men
+		dataType: int64
+		formatString: 0
+		lineageTag: dc9c4111-425c-45a5-999f-c47f66fcfbfa
+		summarizeBy: sum
+		sourceColumn: idle_men
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_of_style_change
+		dataType: int64
+		formatString: 0
+		lineageTag: 54f37a3d-0287-4cdd-a688-ed8fb81c3e2c
+		summarizeBy: sum
+		sourceColumn: no_of_style_change
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_of_workers
+		dataType: double
+		lineageTag: 78521638-e222-4b1c-ac63-b7c227c00b03
+		summarizeBy: sum
+		sourceColumn: no_of_workers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ot_incentive_swapped
+		dataType: int64
+		formatString: 0
+		lineageTag: edbe714d-c3e3-40aa-bfc0-2db6afa97530
+		summarizeBy: sum
+		sourceColumn: ot_incentive_swapped
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_corrected
+		dataType: int64
+		formatString: 0
+		lineageTag: fa892b51-f65b-4a5b-b613-f63f7f823939
+		summarizeBy: sum
+		sourceColumn: target_corrected
+
+		annotation SummarizationSetBy = Automatic
+
+	column productivity_over_1
+		dataType: int64
+		formatString: 0
+		lineageTag: 73e73e19-72cb-46b8-9cb0-9f3734bb7b09
+		summarizeBy: sum
+		sourceColumn: productivity_over_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column incentive_group
+		dataType: string
+		lineageTag: dbe5be67-7809-41b3-a90c-46ddcc3a682b
+		summarizeBy: none
+		sourceColumn: incentive_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column ot_band
+		dataType: string
+		lineageTag: 6f49f602-45da-4814-ab19-c51134822f01
+		summarizeBy: none
+		sourceColumn: ot_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_production = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Documents\Projects\data_analytics\bd-garment-productivity-analytics\powerbi\data\fact_production.csv"),[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"row_id", Int64.Type}, {"date", type date}, {"team_key", type text}, {"targeted_productivity", type number}, {"actual_productivity", type number}, {"productivity_gap", type number}, {"target_met", Int64.Type}, {"smv", type number}, {"wip", Int64.Type}, {"over_time", Int64.Type}, {"incentive", Int64.Type}, {"idle_time", type number}, {"idle_men", Int64.Type}, {"no_of_style_change", Int64.Type}, {"no_of_workers", type number}, {"ot_incentive_swapped", Int64.Type}, {"target_corrected", Int64.Type}, {"productivity_over_1", Int64.Type}, {"incentive_group", type text}, {"ot_band", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
